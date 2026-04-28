@@ -1,0 +1,71 @@
+<!--José Luis Valverde Gallego
+Recuperación UD5 - EJERCICIO CONSULTA DIRECTORES CINE CON SPRING Y MVC-->
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenido</title>
+</head>
+<body>
+
+<h2>
+    Bienvenido
+    <span th:text="${session.usuarioLogueado}"></span>
+</h2>
+
+Usuario:
+<span th:text="${session.usuarioLogueado}"></span>
+<br>
+
+Clave:
+<span th:text="${session.passwordLogueada}"></span>
+<br>
+
+<p th:if="${mensajeExito}" style="color:green;" th:text="${mensajeExito}"></p>
+
+<p th:if="${mensajeError}" style="color:red;" th:text="${mensajeError}"></p>
+
+<form th:action="@{/mantenimiento}" method="get">
+    <button type="submit">Mantenimiento</button>
+</form>
+
+<hr>
+
+<button type="button" onclick="mostrarFormularioRegistro()">Registrar nuevo usuario</button>
+
+<div id="formularioRegistro" style="display:none;">
+    <h3>Registrar nuevo usuario</h3>
+
+    <form method="post" th:action="@{/registrar}">
+        Usuario:
+        <input type="text" name="nuevoUsuario" required autocomplete="username">
+        <br><br>
+
+        Clave:
+        <input type="password" name="nuevaPassword" required autocomplete="new-password">
+        <br><br>
+
+        <button type="submit">Registrar</button>
+        <button type="button" onclick="ocultarFormularioRegistro()">Cancelar</button>
+    </form>
+</div>
+
+<hr>
+
+<a th:href="@{/login}">
+    <button type="button">Logout</button>
+</a>
+
+<script>
+    function mostrarFormularioRegistro() {
+        document.getElementById("formularioRegistro").style.display = "block";
+    }
+
+    function ocultarFormularioRegistro() {
+        document.getElementById("formularioRegistro").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

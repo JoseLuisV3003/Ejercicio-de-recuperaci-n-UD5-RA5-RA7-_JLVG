@@ -1,0 +1,65 @@
+<!--José Luis Valverde Gallego
+Recuperación UD5 - EJERCICIO CONSULTA DIRECTORES CINE CON SPRING Y MVC-->
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar directores</title>
+</head>
+<body>
+
+<h1>Consultar directores de cine</h1>
+
+<div th:if="${mostrarFormulario}">
+
+    <form th:action="@{/consulta/buscar}" method="get">
+
+        <label>Nombre del director:</label>
+        <input type="text" name="director" placeholder="Ej: Jim Henson" required />
+
+        <button type="submit">Buscar</button>
+    </form>
+
+    <br>
+
+
+    <a th:href="@{/}">
+        <button>Inicio</button>
+    </a>
+
+</div>
+
+
+<div th:if="${mostrarResultados}">
+
+    <h3 th:text="'Películas de: ' + ${director}"></h3>
+
+    <div th:replace="~{listaPeliculas :: listaPeliculas}"></div>
+
+    <br>
+
+    <a th:href="@{/consulta}"><button>Otra consulta</button></a>
+
+    <a th:href="@{/consulta/finalizar}"><button>Finalizar</button></a>
+
+</div>
+
+<div th:if="${mostrarResumen}">
+
+    <h2>Directores consultados:</h2>
+
+    <ul>
+        <li th:each="d : ${directores}" th:text="${d}"></li>
+    </ul>
+
+    <br>
+
+    <a th:href="@{/consulta}">
+        <button>Nueva sesión</button>
+    </a>
+
+</div>
+
+</body>
+</html>

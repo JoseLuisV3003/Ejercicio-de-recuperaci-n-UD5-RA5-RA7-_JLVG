@@ -1,0 +1,122 @@
+<!--José Luis Valverde Gallego
+Recuperación UD5 - EJERCICIO CONSULTA DIRECTORES CINE CON SPRING Y MVC-->
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenimiento</title>
+</head>
+<body>
+
+<h2>Mantenimiento de Películas</h2>
+
+<p th:if="${session.mensaje}"
+   th:style="${session.tipoMensaje == 'exito'} ? 'color: green;' : 'color: red;'"
+   th:text="${session.mensaje}">
+</p>
+
+<h3>Películas Existentes</h3>
+
+<table border="1">
+    <tr>
+        <th>Director</th>
+        <th>Título</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(lista)}">
+        <td colspan="4" style="text-align:center;">
+            No hay películas registradas
+        </td>
+    </tr>
+
+    <tr th:each="p : ${lista}">
+        <td th:text="${p.director}"></td>
+        <td th:text="${p.titulo}"></td>
+        <td th:text="${#temporals.format(p.fecha, 'yyyy-MM-dd HH:mm')}"></td>
+        <td>
+            <button type="button"
+                    th:attr="onclick=|mostrarFormularioEdicion('${p.id}', '${p.director}', '${p.titulo}', '${#temporals.format(p.fecha, 'yyyy-MM-dd''T''HH:mm')}')|">
+                Editar
+            </button>
+
+            <form method="post" th:action="@{/mantenimiento/borrar}" style="display:inline;">
+                <input type="hidden" name="id" th:value="${p.id}">
+                <button type="submit" onclick="return confirm('¿Eliminar película?')">
+                    Borrar
+                </button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<div id="formularioEdicion" style="display:none;">
+    <h3>Editar Película</h3>
+
+    <form method="post" th:action="@{/mantenimiento/editar}">
+        <input type="hidden" id="idEdit" name="id">
+
+        Título:
+        <input type="text" id="tituloEdit" name="titulo" required>
+        <br><br>
+
+        Director:
+        <input type="text" id="directorEdit" name="director" required>
+        <br><br>
+
+        Fecha:
+        <input type="datetime-local" id="fechaEdit" name="fecha" required>
+        <br><br>
+
+        <button type="submit">Guardar Cambios</button>
+        <button type="button" onclick="ocultarFormularioEdicion()">Cancelar</button>
+    </form>
+</div>
+
+<hr>
+
+<h3>Añadir nueva película</h3>
+
+<form method="post" th:action="@{/mantenimiento/insertar}">
+    Director:
+    <input type="text" name="director" required>
+    <br><br>
+
+    Título:
+    <input type="text" name="titulo" required>
+    <br><br>
+
+    Fecha:
+    <input type="datetime-local" name="fecha" required>
+    <br><br>
+
+    <button type="submit">Insertar</button>
+</form>
+
+<hr>
+
+<a th:href="@{/logged}">
+    <button type="button">Volver</button>
+</a>
+
+<script>
+    function mostrarFormularioEdicion(id, director, titulo, fecha) {
+        document.getElementById("idEdit").value = id;
+        document.getElementById("directorEdit").value = director;
+        document.getElementById("tituloEdit").value = titulo;
+        document.getElementById("fechaEdit").value = fecha;
+
+        document.getElementById("formularioEdicion").style.display = "block";
+    }
+
+    function ocultarFormularioEdicion() {
+        document.getElementById("formularioEdicion").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
